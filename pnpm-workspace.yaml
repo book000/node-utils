@@ -9,3 +9,8 @@ minimumReleaseAgeExclude:
   - '@sentry/node@10.67.0'
   - '@sentry/opentelemetry@10.67.0'
   - '@sentry/server-utils@10.67.0'
+# Force patched versions for development dependency advisories.
+# Remove once `pnpm audit` stays clean after deleting these and running `pnpm install`.
+overrides:
+  'glob@<14.0.6': ^14.0.6
+  'minimatch@<11.0.10': ^11.0.10
