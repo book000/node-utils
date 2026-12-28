@@ -26,7 +26,7 @@ const getTimestampFormatter = (): string => {
 
 /** JSON.stringify throws on BigInt; a decimal string matches what winston's `json()` format writes. */
 const bigintToString = (_key: string, value: unknown): unknown =>
-  typeof value === 'bigint' ? value.toString() : value
+  typeof value === 'bigint' ? String(value) : value
 
 /** Upper bound for flushing log outputs before exiting after a fatal process error. */
 const FATAL_FLUSH_TIMEOUT_MS = 2000
@@ -53,8 +53,8 @@ export class Logger {
    * @param message Message
    * @param metadata Metadata
    */
-  public debug(message: string, metadata?: Record<string, unknown>): void {
-    this.logger.debug(message, metadata ?? {})
+  public debug(message: string, metadata: Record<string, unknown> = {}): void {
+    this.logger.debug(message, metadata)
   }
 
   /**
@@ -63,8 +63,8 @@ export class Logger {
    * @param message Message
    * @param metadata Metadata
    */
-  public info(message: string, metadata?: Record<string, unknown>): void {
-    this.logger.info(message, metadata ?? {})
+  public info(message: string, metadata: Record<string, unknown> = {}): void {
+    this.logger.info(message, metadata)
   }
 
   /**
@@ -74,6 +74,7 @@ export class Logger {
    * @param error Error
    * @param meta Controls what is sent to Sentry (when omitted, the log is sent automatically)
    */
+  // eslint-disable-next-line unicorn/prefer-options-parameter -- public API; changing it would break callers
   public warn(message: string, error?: Error, meta?: SentryMeta): void {
     if (meta === undefined) {
       this.logger.warn(message, error)
@@ -90,6 +91,7 @@ export class Logger {
    * @param error Error
    * @param meta Controls what is sent to Sentry (when omitted, the log is sent automatically)
    */
+  // eslint-disable-next-line unicorn/prefer-options-parameter -- public API; changing it would break callers
   public error(message: string, error?: Error, meta?: SentryMeta): void {
     if (meta === undefined) {
       this.logger.error(message, error)
